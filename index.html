@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; connect-src 'self'; font-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>비주얼 노벨 · 1–15화</title>
+<title>비주얼 노벨</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090f17;color:#faf3e5;font:16px/1.7 system-ui,sans-serif;word-break:keep-all}
@@ -26,7 +26,7 @@ button{padding:10px 20px;margin-top:17px;color:#0d161e;background:#f1c290;border
 <body>
 <main>
 <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M17 15 11 4l5-3zM20 15l1-13 7 5zM21 17l11-7 2 6zM21 20l13 1-6 7zM19 21l5 10-6 4zM16 21l-3 12-8-7zM14 18 1 22 4 9z"/></svg>
-<small>VISUAL NOVEL &nbsp; 01 — 15</small>
+<small>VISUAL NOVEL</small>
 <h1 id="headline" role="status">표지를 여는 중입니다</h1>
 <progress hidden max="100" aria-label="불러온 분량"></progress>
 <p id="detail"></p>
@@ -55,7 +55,7 @@ button{padding:10px 20px;margin-top:17px;color:#0d161e;background:#f1c290;border
   const keyBytes=atob(fragment.replace(/-/g,'+').replace(/_/g,'/')+'=');
   const key=await crypto.subtle.importKey('raw',Uint8Array.from(keyBytes,c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
   async function unpack(name,notify){
-    const response=await fetch(name,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
+    const response=await fetch(name,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(60000)});
     if(!response.ok)throw Error('payload');
     const total=Number(response.headers.get('Content-Length'));
     const chunks=[], reader=response.body.getReader();
@@ -76,7 +76,7 @@ button{padding:10px 20px;margin-top:17px;color:#0d161e;background:#f1c290;border
   let html;
   try{
     progress.hidden=false;
-    html=await unpack('fa126e790a60-00.bin',value=>{progress.value=value});
+    html=await unpack('994d8a349f57-00.bin',value=>{progress.value=value});
     progress.value=100;
   }catch(error){
     addEventListener('hashchange',()=>location.reload(),{once:true});
